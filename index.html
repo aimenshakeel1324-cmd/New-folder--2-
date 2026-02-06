@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Current Affairs - Culture & Politics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background-color: #0a0a0a;
+            color: #e8e8e8;
+        }
+
+        .serif-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .article-card {
+            border-bottom: 1px solid #2a2a2a;
+            transition: all 0.3s ease;
+        }
+
+        .article-card:hover {
+            background-color: #151515;
+        }
+
+        .article-card:hover .article-title {
+            color: #ff4469;
+        }
+
+        .article-image {
+            transition: transform 0.5s ease;
+        }
+
+        .article-card:hover .article-image {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ff4469;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-donate {
+            background: linear-gradient(135deg, #ff4469 0%, #ff1744 100%);
+            box-shadow: 0 4px 15px rgba(255, 68, 105, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-donate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 68, 105, 0.4);
+        }
+
+        .category-btn {
+            transition: all 0.3s ease;
+            border: 1px solid #2a2a2a;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background-color: #ff4469;
+            border-color: #ff4469;
+            color: white;
+        }
+
+        .loading-spinner {
+            border: 3px solid #2a2a2a;
+            border-top: 3px solid #ff4469;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .pagination-btn {
+            transition: all 0.3s ease;
+            border: 1px solid #2a2a2a;
+        }
+
+        .pagination-btn:hover {
+            background-color: #ff4469;
+            border-color: #ff4469;
+            color: white;
+        }
+
+        .pagination-btn.active {
+            background-color: #ff4469;
+            border-color: #ff4469;
+        }
+
+        .search-input {
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #ff4469;
+            box-shadow: 0 0 0 3px rgba(255, 68, 105, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-black border-b border-gray-800 sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-8">
+                    <div class="text-2xl serif-display font-bold tracking-tight">
+                        <span class="text-white">CURRENT</span>
+                        <span class="text-red-500"> AFFAIRS</span>
+                    </div>
+                    
+                    <div class="hidden md:flex space-x-6 text-sm uppercase tracking-wider">
+                        <a href="#" class="nav-link text-gray-300 hover:text-white">About ▾</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-white">Subscribe</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-white">Issues Archive</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-white">Articles</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-white">Shop</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-white">Podcast</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-white">News Briefing</a>
+                    </div>
+                </div>
+                
+                <button class="btn-donate px-6 py-2 rounded text-white text-sm uppercase font-semibold tracking-wider">
+                    Donate
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-3xl serif-display font-light mb-8 border-b border-gray-800 pb-4">
+            Articles in Culture & Politics
+        </h1>
+
+        <div class="mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div class="flex-1 max-w-xl">
+                <input 
+                    type="text" 
+                    id="searchInput"
+                    placeholder="Search articles..." 
+                    class="search-input w-full px-4 py-3 rounded text-gray-200"
+                >
+            </div>
+            
+            <div class="flex gap-2 flex-wrap">
+                <button class="category-btn active px-4 py-2 rounded text-sm bg-gray-900 text-gray-200" data-category="all">
+                    All News
+                </button>
+                <button class="category-btn px-4 py-2 rounded text-sm bg-gray-900 text-gray-200" data-category="politics">
+                    Politics
+                </button>
+                <button class="category-btn px-4 py-2 rounded text-sm bg-gray-900 text-gray-200" data-category="business">
+                    Business
+                </button>
+                <button class="category-btn px-4 py-2 rounded text-sm bg-gray-900 text-gray-200" data-category="technology">
+                    Technology
+                </button>
+                <button class="category-btn px-4 py-2 rounded text-sm bg-gray-900 text-gray-200" data-category="entertainment">
+                    Entertainment
+                </button>
+                <button class="category-btn px-4 py-2 rounded text-sm bg-gray-900 text-gray-200" data-category="sports">
+                    Sports
+                </button>
+            </div>
+        </div>
+
+        <div id="loading" class="flex justify-center items-center py-20">
+            <div class="loading-spinner"></div>
+        </div>
+
+        <div id="error" class="hidden bg-red-900/20 border border-red-500/50 rounded p-6 mb-8">
+            <p class="text-red-400 text-center"></p>
+        </div>
+
+        <div id="articlesContainer" class="space-y-0"></div>
+
+        <div id="pagination" class="hidden mt-12 flex justify-center items-center gap-2">
+            <button id="prevBtn" class="pagination-btn px-4 py-2 rounded bg-gray-900 text-gray-300">
+                ← Previous
+            </button>
+            <div id="pageNumbers" class="flex gap-2"></div>
+            <button id="nextBtn" class="pagination-btn px-4 py-2 rounded bg-gray-900 text-gray-300">
+                Next →
+            </button>
+        </div>
+    </main>
+
+    <footer class="bg-black border-t border-gray-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center text-gray-500 text-sm">
+                <p>&copy; 2026 Current Affairs. Powered by <a href="https://newsapi.org" target="_blank" class="text-blue-400 hover:underline">NewsAPI.org</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
